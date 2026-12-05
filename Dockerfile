@@ -5,7 +5,7 @@ COPY / /work
 WORKDIR /work
 RUN make lvm-exporter
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add lvm2
 COPY --from=builder /work/bin/lvm-exporter /lvm-exporter
 USER root
